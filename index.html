@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>College Lost & Found</title>
+</head>
+<body>
+
+    <h1>College Lost & Found</h1>
+    <p>If you have lost or found an item, please fill in the details below:</p>
+
+    <!-- Report Item Form -->
+    <form>
+        <label>Type:</label><br>
+        <select name="type">
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+        </select>
+        <br><br>
+
+        <label>Item Name:</label><br>
+        <input type="text" name="title" placeholder="e.g., Black Wallet" required>
+        <br><br>
+
+        <label>Location:</label><br>
+        <input type="text" name="location" placeholder="e.g., Canteen / Library" required>
+        <br><br>
+
+        <label>Contact (Phone/Email):</label><br>
+        <input type="text" name="contact" placeholder="Your phone number or email" required>
+        <br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+</body>
+</html>
