@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>College Lost & Found</title>
-    <link rel="stylesheet" href="styl.css"
+    <link rel="stylesheet" href="{{ url_for('styl.css',filename='style.css)}}">
 </head>
 <body>
 
@@ -11,7 +11,7 @@
     <p>If you have lost or found an item, please fill in the details below:</p>
 
     <!-- Report Item Form -->
-    <form>
+    <form action="/submit" method="post">
         <label>Type:</label><br>
         <select name="type">
             <option value="lost">Lost</option>
