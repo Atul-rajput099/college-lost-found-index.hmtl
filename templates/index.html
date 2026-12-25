@@ -35,12 +35,15 @@
     </form>
     <hr>
     <h2>Reported Items</h2>
+ <input type="text" id="searchInput" onkeyup="searchItems()" placeholder="Search items...">
     <table>
         <tr>
             <th>Type</th>
             <th>Item</th>
             <th>Location</th>
             <th>Contact</th>
+            <!-- Table Header -->
+            <th>Actions</th>
         </tr>
         {% for item in items %}
         <tr>
@@ -48,9 +51,28 @@
             <td>{{ item[2] }}</td>
             <td>{{ item[3] }}</td>
             <td>{{ item[4] }}</td>
+            <td>
+            {% if item[5] == 0 %}
+            <a href="/mark_found/{{ item[0] }}">Mark as Found</a>
+            {% else %}
+            <span>Found</span>
+            {% endif %}
+            <a href="/delete/{{ item[0] }}">Delete</a>
+            </td>
         </tr>
         {% endfor %}
     </table>
+    <script>
+function searchItems() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let rows = document.querySelectorAll("table tr");
+
+    for (let i = 1; i < rows.length; i++) {
+        let text = rows[i].textContent.toLowerCase();
+        rows[i].style.display = text.includes(input) ? "" : "none";
+    }
+}
+</script>
 
 
 </body>
