@@ -13,7 +13,8 @@ def init_db():
             type TEXT NOT NULL,
             title TEXT NOT NULL,
             location TEXT NOT NULL,
-            contact TEXT NOT NULL
+            contact TEXT NOT NULL,
+            status INTEGER DEFAULT 0
         )
     ''')
     conn.commit()
@@ -45,6 +46,24 @@ def submit():
     conn.close()
     
     return redirect(url_for('index'))
+    @app.route('/mark_found/<int:item_id>')
+def mark_found(item_id):
+    conn = sqlite3.connect("items.db")
+    cursor = conn.cursor()
+    cursor.execute('UPDATE items SET status = 1 WHERE id = ?', (item_id,))
+    conn.commit()
+    conn.close()
+    return redirect(url_for('index'))
+
+@app.route('/delete/<int:item_id>')
+def delete(item_id):
+    conn = sqlite3.connect("items.db")
+    cursor = conn.cursor()
+    cursor.execute('DELETE FROM items WHERE id = ?', (item_id,))
+    conn.commit()
+    conn.close()
+    return redirect(url_for('index'))
+
 
 if __name__ == '__main__':
     init_db()
