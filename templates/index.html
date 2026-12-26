@@ -28,7 +28,8 @@
         <br><br>
 
         <label>Contact (Phone/Email):</label><br>
-        <input type="text" name="contact" placeholder="Your phone number or email" required>
+        <input type="text" name="contact" placeholder="Your phone number or email" pattern="^([0-9]{10}| [a-zA-Z0-9.%+-]+@[a-zA-Z0-9]+\.[a-zA-Z]{2,})&"
+        title="please enter creet mobile number or Email" required>
         <br><br>
 
         <button type="submit">Submit</button>
