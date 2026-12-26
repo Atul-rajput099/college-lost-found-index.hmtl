@@ -46,7 +46,8 @@ def submit():
     conn.close()
     
     return redirect(url_for('index'))
-    @app.route('/mark_found/<int:item_id>')
+
+@app.route('/mark_found/<int:item_id>')
 def mark_found(item_id):
     conn = sqlite3.connect("items.db")
     cursor = conn.cursor()
