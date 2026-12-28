@@ -3,6 +3,8 @@ import sqlite3
 from authlib.integrations.flask_client import OAuth
 import os
 
+app = Flask(__name__)
+
 oauth = OAuth(app)
 google = oauth.register(
     name='google',
@@ -11,10 +13,6 @@ google = oauth.register(
     server_metadata_url='https://accounts.google.com/.well-known/openid-configuration',
     client_kwargs={'scope': 'openid email profile'}
 )
-
-
-
-app = Flask(__name__)
 DB_NAME = "items.db"
 
 def init_db():
