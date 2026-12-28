@@ -1,5 +1,18 @@
 from flask import Flask, render_template, request, redirect, url_for
 import sqlite3
+from authlib.integrations.flask_client import OAuth
+import os
+
+oauth = OAuth(app)
+google = oauth.register(
+    name='google',
+    client_id=os.environ.get("GOOGLE_CLIENT_ID", "APNA_CLIENT_ID_YAHAN_DALO"),
+    client_secret=os.environ.get("GOOGLE_CLIENT_SECRET", "APNA_CLIENT_SECRET_YAHAN_DALO"),
+    server_metadata_url='https://accounts.google.com/.well-known/openid-configuration',
+    client_kwargs={'scope': 'openid email profile'}
+)
+
+
 
 app = Flask(__name__)
 DB_NAME = "items.db"
@@ -63,6 +76,35 @@ def delete(item_id):
     cursor.execute('DELETE FROM items WHERE id = ?', (item_id,))
     conn.commit()
     conn.close()
+    return redirect(url_for('index'))
+    
+@app.route('/login/google')
+def google_login():
+    redirect_uri = url_for('google_callback', _external=True)
+    return google.authorize_redirect(redirect_uri)
+
+@app.route('/auth/callback')
+def google_callback():
+    token = google.authorize_access_token()
+    user_info = token.get('userinfo')
+    
+    if user_info:
+        email = user_info['email']
+        name = user_info.get('name', email.split('@')[0])
+        
+        # Session mein user ka email/name save kar do
+        session['user'] = email
+        session['name'] = name
+        
+        # Optional: Agar aap user ko users table mein save karna chahte ho
+        conn = sqlite3.connect("items.db")
+        cursor = conn.cursor()
+        cursor.execute('SELECT * FROM users WHERE username = ?', (email,))
+        if not cursor.fetchone():
+            cursor.execute('INSERT INTO users (username, password) VALUES (?, ?)', (email, 'google_oauth_user'))
+            conn.commit()
+        conn.close()
+        
     return redirect(url_for('index'))
 
 
