@@ -6,6 +6,14 @@
     <link rel="stylesheet" href="{{ url_for('static',filename='styl.css') }}">
 </head>
 <body>
+    <div style="text-align: right;">
+    {% if session.get('user') %}
+        Welcome, <b>{{ session['user'] }}</b> | <a href="/logout">Logout</a>
+    {% else %}
+        <a href="/login">Login</a>
+    {% endif %}
+</div>
+
 
     <h1>College Lost & Found</h1>
     <p>If you have lost or found an item, please fill in the details below:</p>

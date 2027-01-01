@@ -2,6 +2,12 @@ from flask import Flask, render_template, request, redirect, url_for
 import sqlite3
 from authlib.integrations.flask_client import OAuth
 import os
+from flask import Flask, render_template, request, redirect, url_for, session
+import sqlite3
+
+app = Flask(__name__)
+app.secret_key = "mera_secret_key"
+
 
 oauth = OAuth(app)
 google = oauth.register(
@@ -106,6 +112,26 @@ def google_callback():
         conn.close()
         
     return redirect(url_for('index'))
+ @app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form['username']
+        password = request.form['password']
+
+        # Simple check (apna username aur password yahan set karo)
+        if username == "admin" and password == "1234":
+            session['user'] = username
+            return redirect(url_for('index'))
+        else:
+            return "Galat Username ya Password!"
+
+    return render_template('login.html')
+
+@app.route('/logout')
+def logout():
+    session.pop('user', None)
+    return redirect(url_for('index'))
+
 
 
 if __name__ == '__main__':
