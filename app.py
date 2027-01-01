@@ -110,7 +110,7 @@ def google_callback():
         conn.close()
         
     return redirect(url_for('index'))
- @app.route('/login', methods=['GET', 'POST'])
+@app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
         username = request.form['username']
